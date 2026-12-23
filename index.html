@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yela Jus</title>
+<title>Yela Jus – Bissap, bouye et ditakh à commander</title>
 <meta name="claude:search" content="Boutique en ligne de Yela Jus : jus de bouye, bissap, ditakh, tamarin et orange en bouteilles de 1 L, et packs de 250 ml. On choisit les quantités, une date et ses coordonnées, puis la commande est préparée en message WhatsApp. Page crème, rouge bissap et brun, avec des photos de fruits et des bouteilles étiquetées. Catalogue, bon de commande.">
 <meta name="description" content="Bouye, bissap, ditakh, tamarin : choisissez vos jus et commandez par WhatsApp. Livraison disponible.">
 <meta property="og:title" content="Yela Jus">
 <meta property="og:description" content="Bouye, bissap, ditakh, tamarin : choisissez vos jus et commandez par WhatsApp. Livraison disponible.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yela-jus.github.io/">
-<meta property="og:image" content="https://yela-jus.github.io/img/partage.jpg">
+<meta property="og:image" content="https://yela-jus.github.io/img/partage.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="img/logo.png">
 <style>
 @font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 400; font-stretch: 100%; font-display: swap; src: url(polices/nunito-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -89,33 +91,38 @@ fieldset label:has(:checked){border-color:var(--bissap)}fieldset input[type=radi
 .wa{background:#0b7a45}.wa:hover{background:#086237}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;box-shadow:0 0 0 2px var(--gold);padding:12px 20px;border-radius:24px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}[hidden]{display:none!important}
-@media(max-width:680px){header a:not(.l){display:none}.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.hero .in>div{padding:30px 0 34px}.how ol,.faq{grid-template-columns:minmax(0,1fr)}.faq{gap:12px}}
+@media(max-width:680px){header .in{gap:12px;min-height:66px}header img{height:50px}header a:not(.l){font-size:14px}header .cm{display:none}header button{padding:8px 12px;font-size:15px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .b{padding:12px}#grid h3{font-size:17px}#grid .b p{font-size:14px;line-height:1.4}#grid .price{font-size:20px}#grid .buy,#pgrid .buy{flex-direction:column}.buy .step{justify-content:space-between}#pgrid{gap:12px}#pgrid article{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:linear-gradient(90deg,#fff3d6 40%,#fff 40%)}#pgrid article>svg{align-self:center}.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.hero .in>div{padding:30px 0 34px}.how ol,.faq{grid-template-columns:minmax(0,1fr)}.faq{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.hero .ghost{color:#fff}.hero .ghost:hover{background:#ffffff1f}.hero #lim{font-weight:700;color:#ffe1a3;margin:-8px 0 22px}
+.warn{font-weight:700;color:var(--rust)}#zones,#zonesq{margin:0}.tz{width:100%;border-collapse:collapse}.tz td,.tz th{text-align:left;padding:6px 0;border-bottom:1px solid var(--line)}.tz :last-child{text-align:right}
+#clos{background:var(--gold);padding:14px 0;font-weight:700}
+#dlg{scroll-padding-top:150px}
 </style>
 </head>
 <body>
-<header><div class="in"><a class="l" href="#haut"><img src="img/logo.png" width="560" height="373" alt="Yela Jus"></a><a href="#jus">Bouteilles</a><a href="#packs">Packs</a><a href="#commander">Commander</a><button id="open">Panier <span id="n">0</span></button></div></header>
+<header><div class="in"><a class="l" href="#haut"><img src="img/logo.png" width="560" height="373" alt="Yela Jus"></a><a href="#jus">Bouteilles</a><a href="#packs">Packs</a><a class="cm" href="#commander">Commander</a><button id="open">Panier <span id="n">0</span></button></div></header>
+<div id="clos" hidden><div class="in">Les commandes sont closes, merci ! <a id="ctel" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a> pour les prochaines dates.</div></div>
 <main id="haut">
 <div class="hero dark"><div class="in">
-<div><h1 id="ht">Commandez vos jus</h1><p>Bouye, bissap, ditakh, tamarin : choisissez vos bouteilles ou un pack, et envoyez votre commande par WhatsApp. Livraison disponible.</p><a class="btn gold" href="#jus">Choisir mes jus</a></div>
+<div><h1 id="ht">Commandez vos jus</h1><p>Bouye, bissap, ditakh, tamarin : choisissez vos bouteilles ou un pack, et envoyez votre commande par WhatsApp. Livraison disponible.</p><p id="lim" hidden></p><div class="cta"><a class="btn gold" href="#packs">Voir les packs</a><a class="btn ghost" href="#jus">Voir les bouteilles</a></div></div>
 <svg id="art" viewBox="0 0 700 462" role="img" aria-label="Cinq bouteilles de jus Yela avec leurs étiquettes : bouye au lait, ditakh, bissap rouge, cocktail orange melon et tamarin"></svg>
 </div></div>
 
-<section id="jus"><div class="in"><h2>Jus 100 % naturels en 1 litre</h2><div class="chips" id="chips" role="group" aria-label="Familles de jus"></div><div class="grid" id="grid"></div></div></section>
-
 <section class="packs" id="packs"><div class="in"><h2>Packs de 250 ml</h2><p class="lead">Un mix de saveurs en petites bouteilles, pour les fêtes et les grandes tablées.</p><div class="grid" id="pgrid"></div></div></section>
+
+<section id="jus"><div class="in"><h2>Jus 100 % naturels en 1 litre</h2><div class="chips" id="chips" role="group" aria-label="Familles de jus"></div><div class="grid" id="grid"></div></div></section>
 
 <section class="how dark" id="commander"><div class="in"><h2>Commander en trois étapes</h2><ol id="steps"></ol></div></section>
 
 <section id="questions"><div class="in faq"><h2>Questions fréquentes</h2><div>
-<details open><summary>Comment se passe la livraison ?</summary><p>Indiquez votre adresse avec un point de repère. Les frais dépendent de votre zone : ils vous sont confirmés sur WhatsApp, avec l'heure de passage. Vous pouvez aussi demander un retrait sur place.</p></details>
-<details><summary>Puis-je choisir les saveurs de mon pack ?</summary><p>Notez vos préférences au moment de commander. La composition du mix vous est confirmée sur WhatsApp.</p></details>
-<details><summary>Comment est-ce que je paie ?</summary><p>En espèces, par Wave ou par Orange Money. Vous indiquez votre choix en commandant, mais rien n'est payé sur le site : le paiement se règle une fois la commande confirmée sur WhatsApp.</p></details>
-<details><summary>Je n'ai pas WhatsApp, comment faire ?</summary><p>À la dernière étape, copiez le message et envoyez-le par SMS au numéro en bas de page.</p></details>
+<details open><summary>Comment se passe la livraison&nbsp;?</summary><p>Indiquez votre adresse avec un point de repère. Les frais dépendent de votre zone : ils vous sont confirmés sur WhatsApp, avec l'heure de passage. Vous pouvez aussi demander un retrait sur place.</p><div id="zonesq" hidden></div></details>
+<details><summary>Puis-je choisir les saveurs de mon pack&nbsp;?</summary><p>Notez vos préférences au moment de commander. La composition du mix vous est confirmée sur WhatsApp.</p></details>
+<details><summary>Comment est-ce que je paie&nbsp;?</summary><p>En espèces, par Wave ou par Orange Money. Vous indiquez votre choix en commandant, mais rien n'est payé sur le site : le paiement se règle une fois la commande confirmée sur WhatsApp.</p></details>
+<details><summary>Je n'ai pas WhatsApp, comment faire&nbsp;?</summary><p>À la dernière étape, choisissez « Envoyer par SMS » : le message est déjà rempli. Sur ordinateur, copiez-le et envoyez-le au numéro en bas de page.</p></details>
 </div></div></section>
 <section class="priv" id="confidentialite"><div class="in"><h2>Vos données personnelles</h2><div class="pg">
 <div><h3>Ce que nous demandons</h3><p>Votre nom, votre téléphone, votre adresse si vous êtes livré, et les détails de votre commande. Ces informations servent uniquement à la préparer, à la livrer et à vous contacter à son sujet.</p></div>
-<div><h3>Où elles vont</h3><p>Le site ne les enregistre sur aucun serveur : elles restent dans votre navigateur. Quand vous cliquez sur «&nbsp;Ouvrir WhatsApp&nbsp;», le message est transmis à WhatsApp (Meta), puis à Yela Jus lorsque vous l'envoyez.</p></div>
+<div><h3>Où elles vont</h3><p>Le site ne les enregistre sur aucun serveur : elles restent dans votre navigateur. Quand vous cliquez sur «&nbsp;Ouvrir WhatsApp&nbsp;», le message est transmis à WhatsApp (Meta), puis à Yela Jus lorsque vous l'envoyez. Par SMS, il passe par votre opérateur.</p></div>
 <div><h3>Qui les voit</h3><p>Yela Jus et, pour une livraison, la personne qui vous livre. Elles ne sont ni vendues ni utilisées pour de la publicité.</p></div>
 <div><h3>Vos droits</h3><p>Vous pouvez demander à voir, corriger ou supprimer vos informations en écrivant sur WhatsApp au <a id="ptel" target="_blank" rel="noopener"></a>.</p></div>
 </div><p class="soft">Le site n'utilise ni publicité ni outil de suivi. Son hébergeur, GitHub, peut enregistrer l'adresse IP des visiteurs pour des raisons de sécurité.</p></div></section>
@@ -129,16 +136,17 @@ fieldset label:has(:checked){border-color:var(--bissap)}fieldset input[type=radi
 <label for="sav" id="savl">Saveurs souhaitées dans le pack (facultatif)<textarea id="sav" rows="2" placeholder="Ex. : surtout bissap et bouye"></textarea></label>
 <fieldset id="dates"></fieldset>
 <fieldset><legend>Réception</legend><label><input type="radio" name="mode" id="m1" checked>Livraison</label><label><input type="radio" name="mode" id="m2">Retrait sur place</label></fieldset>
+<div id="lieu" class="soft" hidden></div><div id="zones" hidden></div>
 <label for="nom">Nom et prénom<input id="nom" autocomplete="name" required></label>
-<label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel" required></label>
+<label for="tel">Téléphone<input id="tel" type="tel" placeholder="77 123 45 67 ou +33…" autocomplete="tel" required></label>
 <label for="adr" id="adrl">Adresse de livraison<textarea id="adr" rows="2" autocomplete="street-address" placeholder="Quartier, rue, point de repère" required></textarea></label>
 <fieldset id="pays"></fieldset>
 <label for="note">Remarque (facultatif)<textarea id="note" rows="2"></textarea></label>
 <div class="sum" id="sum"></div>
-<p class="soft conf">Vos coordonnées servent uniquement à traiter votre commande. Elles sont transmises à Yela Jus par WhatsApp. <a href="#confidentialite" id="cl">En savoir plus</a></p>
+<p class="soft conf">Vos coordonnées servent uniquement à traiter votre commande. Elles sont transmises à Yela Jus par WhatsApp ou par SMS. <a href="#confidentialite" id="cl">En savoir plus</a></p>
 <button class="btn">Vérifier ma commande</button></form></div>
-<div class="pad" id="s2" hidden><p>Voici le message prêt à partir. La commande est passée une fois que vous appuyez sur Envoyer dans WhatsApp.</p><div id="msg"></div>
-<a class="btn wa" id="wa" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button class="ghost" id="copy">Copier le message</button><button class="ghost" id="back">Modifier la commande</button><button class="ghost" id="reset">Vider et recommencer</button></div>
+<div class="pad" id="s2" hidden><p>Voici le message prêt à partir. La commande est passée une fois que vous appuyez sur Envoyer dans WhatsApp ou dans vos SMS.</p><div id="msg"></div>
+<a class="btn wa" id="wa" target="_blank" rel="noopener">Ouvrir WhatsApp</a><a class="btn ghost" id="sms">Envoyer par SMS</a><button class="ghost" id="copy">Copier le message</button><button class="ghost" id="back">Modifier la commande</button><button class="ghost" id="reset">Vider et recommencer</button></div>
 </dialog>
 <div id="toast" role="status"></div>
 
@@ -147,10 +155,19 @@ fieldset label:has(:checked){border-color:var(--bissap)}fieldset input[type=radi
 /* ====== À PERSONNALISER ====== */
 const WHATSAPP = '221766303255';          // indicatif du Sénégal (221) + numéro
 const TELEPHONE = '76 630 32 55';
-// Une date disparaît du site dès que le jour est arrivé. Sans date restante, le client propose la sienne.
-const DATES = ['2026-12-24','2026-12-31'];
-const JUS = [ // dispo:false pour afficher « Épuisé »
- {id:'lait',nom:'Bouye au lait',cat:'Bouye',prix:2000,c:'#f3e3c4',txt:'Fruit du baobab et lait'},
+// Heures de Dakar. limite : 'AAAA-MM-JJ HH:MM', ex. '2026-12-23 18:00'. Vide = rien d'affiché, la date ferme à minuit la veille au soir.
+const DATES = [
+ {jour:'2026-12-24',limite:''},
+ {jour:'2026-12-31',limite:''}
+];
+// Après la dernière date : true = le client propose sa date, false = commandes closes.
+const VENTE_CONTINUE = true;
+// Frais de livraison par zone, ex. {zone:'Nom du quartier',frais:1000}. Vide = « selon la zone ».
+const ZONES = [];
+// Lieu et horaires de retrait. Vide = « à confirmer ».
+const RETRAIT = '';
+const JUS = [ // dispo:false pour afficher « Épuisé » ; infos:'…' pour le sucre, les ingrédients, la conservation
+ {id:'lait',nom:'Bouye au lait',cat:'Bouye',prix:2000,c:'#f3e3c4',txt:'Fruit du baobab et lait',allergene:'Contient du lait'},
  {id:'corossol',nom:'Bouye corossol',cat:'Bouye',prix:2500,c:'#ece6bd',txt:'Fruit du baobab et corossol'},
  {id:'fraise',nom:'Bouye fraise',cat:'Bouye',prix:2500,c:'#f0a49b',txt:'Fruit du baobab et fraise'},
  {id:'passion',nom:'Bouye passion',cat:'Bouye',prix:2500,c:'#efc46a',txt:'Fruit du baobab et fruit de la passion'},
@@ -163,9 +180,9 @@ const JUS = [ // dispo:false pour afficher « Épuisé »
  {id:'opassion',nom:'Orange passion',cat:'Fruits',prix:2500,c:'#f5ae1e',txt:'Orange et fruit de la passion'}
 ];
 const PACKS = [
- {id:'p25',nom:'Pack 25 jus',prix:12500,nb:25},
- {id:'p30',nom:'Pack 30 jus',prix:15000,nb:30},
- {id:'p50',nom:'Pack 50 jus',prix:25000,nb:50}
+ {id:'p25',nom:'Pack 25 jus',prix:12500,nb:25,pers:12},
+ {id:'p30',nom:'Pack 30 jus',prix:15000,nb:30,pers:15},
+ {id:'p50',nom:'Pack 50 jus',prix:25000,nb:50,pers:25}
 ];
 const PAIEMENTS = ['Espèces','Wave','Orange Money'];
 const MAX = 50;
@@ -180,18 +197,33 @@ const BODY='M-19-236V-214C-19-196-48-186-48-158V-14Q-48 0-34 0H34Q48 0 48-14V-15
 const bottle=(x,y,s,id)=>{const c=J[id].c;return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="16" cy="0" rx="62" ry="10" fill="#2e170a33"/><path d="${BODY}" fill="#fff"/><path d="M-17-206C-20-192-44-184-44-157V-15Q-44-4-33-4H33Q44-4 44-15V-157C44-184 20-192 17-206Z" fill="${c}"/><path d="M8-236H19V-214C19-196 48-186 48-158V-14Q48 0 34 0H18Q30-4 30-20V-156C30-180 8-190 8-214Z" fill="#2e170a26"/><image href="img/etiquette-${id}.jpg" x="-48" y="-150" width="96" height="128"/><path d="M30-150H48V-22H30Z" fill="#2e170a1c"/><path d="M-48-150H-40V-22H-48Z" fill="#2e170a12"/><path d="M-38-150C-38-174-24-182-16-190" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/><rect x="-23" y="-262" width="46" height="28" rx="5" fill="#2e170a"/><path d="M-12-257V-239M-2-257V-239M8-257V-239" stroke="#fff3" stroke-width="3"/></g>`};
 const mini=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${BODY}" fill="${c}" stroke="#fff" stroke-width="8"/><rect x="-48" y="-128" width="96" height="64" fill="#fffaee"/><path d="M22-190C30-180 48-180 48-158V-14Q48 0 34 0H22Z" fill="#2e170a22"/><rect x="-25" y="-266" width="50" height="34" rx="6" fill="#2e170a"/></g>`;
 const draw=id=>{const j=J[id];return j.nb?`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#fff3d6"/>${R(j.nb,i=>{const n=j.nb/5,r=i/n|0,k=i%n;return mini(150+(k-(n-1)/2)*(n>6?26:36)+(r%2?6:-6),84+r*26,.24,JUS[(i*4+r*3)%JUS.length].c)})}</svg>`:`<img src="img/${id}.jpg" width="800" height="589" alt="">`};
-$('art').innerHTML=`<circle cx="360" cy="235" r="225" fill="#b32a48"/><rect x="-2000" y="385" width="5000" height="200" fill="#fffaee"/><path d="M-2000 385H3000" stroke="#e6d6b8" stroke-width="4"/>`
- +bottle(120,412,1.12,'lait')+bottle(600,412,1.12,'tamarin')+bottle(238,420,1.3,'ditakh')+bottle(484,420,1.3,'melon')+bottle(361,430,1.5,'rouge');
+$('art').innerHTML=`<circle cx="353" cy="235" r="225" fill="#b32a48"/><rect x="-2000" y="385" width="5000" height="200" fill="#fffaee"/><path d="M-2000 385H3000" stroke="#e6d6b8" stroke-width="4"/>`
+ +bottle(80,412,1.12,'lait')+bottle(626,412,1.12,'tamarin')+bottle(207,420,1.3,'ditakh')+bottle(499,420,1.3,'melon')+bottle(353,430,1.5,'rouge');
 $('steps').innerHTML=[['Choisissez vos jus','Bouteilles de 1 L ou packs de 250 ml. Le total se calcule tout seul.'],['Laissez vos coordonnées','Date, nom, téléphone, livraison ou retrait, et moyen de paiement.'],['Envoyez sur WhatsApp','Le message est déjà rédigé : appuyez sur Envoyer, puis attendez la confirmation.']].map((s,i)=>`<li><svg viewBox="-52 -270 104 272" aria-hidden="true"><path d="${BODY}" fill="#fff3"/><clipPath id="k${i}"><rect x="-60" y="${[-80,-150,-215][i]}" width="120" height="230"/></clipPath><path d="${BODY}" fill="#f2b84b" clip-path="url(#k${i})"/><path d="${BODY}" fill="none" stroke="#fff" stroke-width="5"/><rect x="-23" y="-264" width="46" height="28" rx="5" fill="#fff"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
 
 /* Dates */
-const now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
-const open=DATES.filter(d=>d>today), D=(d,o)=>new Date(d+'T12:00').toLocaleDateString('fr-FR',o), long=d=>D(d,{weekday:'long',day:'numeric',month:'long'});
-if(open.length)$('ht').textContent='Commandez pour '+open.map((d,i)=>'le '+D(d,i<open.length-1&&d.slice(0,7)==open[i+1].slice(0,7)?{day:'numeric'}:{day:'numeric',month:'long'})).join(' et ');
-$('dates').innerHTML=open.length?`<legend>Pour quelle date ?</legend>`+open.map((d,i)=>`<label><input type="radio" name="date" id="d${i}" value="${d}" required>${long(d)}</label>`).join(''):`<label class="d" for="jour">Date souhaitée<input type="date" id="jour" min="${today}" required></label>`;
+const today=new Date().toISOString().slice(0,10); // Dakar est à l'heure UTC
+const fin=d=>new Date(d.limite?d.limite.replace(' ','T')+'Z':d.jour+'T00:00Z');
+const D=(d,o)=>new Date(d+'T12:00Z').toLocaleDateString('fr-FR',{...o,timeZone:'UTC'}), long=d=>D(d,{weekday:'long',day:'numeric',month:'long'});
+const heure=d=>d.limite.slice(11).replace(/^0?(\d+):(\d+)$/,(_,h,m)=>h+' h'+(m=='00'?'':' '+m));
+const avant=d=>`commandez avant le ${+d.limite.slice(8,10)} à ${heure(d)}`;
+let open=null,clos=false;
+const table=()=>ZONES.length?`<table class="tz"><tr><th>Zone</th><th>Frais</th></tr>${ZONES.map(z=>`<tr><td>${z.zone}</td><td>${eur(z.frais)}</td></tr>`).join('')}</table>`:'';
+// Recalcule les dates ouvertes ; renvoie true si elles ont changé
+const maj=()=>{const o=DATES.filter(d=>fin(d)>new Date());if(open&&o.length==open.length)return false;
+ const sel=open?getDate():'';open=o;clos=!o.length&&!VENTE_CONTINUE;const j=o.map(d=>d.jour),l=o.filter(d=>d.limite);
+ $('ht').textContent=j.length?'Commandez pour '+j.map((d,i)=>'le '+D(d,i<j.length-1&&d.slice(0,7)==j[i+1].slice(0,7)?{day:'numeric'}:{day:'numeric',month:'long'})).join(' et '):clos?'Les commandes sont closes':'Commandez vos jus';
+ $('lim').hidden=!l.length;$('lim').textContent=l.map(d=>`Pour le ${+d.jour.slice(8)} : ${avant(d)}.`).join(' ');$('clos').hidden=!clos;
+ $('dates').innerHTML=j.length?`<legend>Pour quelle date ?</legend>`+o.map((d,i)=>`<label><input type="radio" name="date" id="d${i}" value="${d.jour}" required><span>${long(d.jour)}${d.limite?`<br><small>${avant(d)}</small>`:''}</span></label>`).join(''):`<label class="d" for="jour">Date souhaitée<input type="date" id="jour" min="${today}" required></label>`;
+ setDate(sel);return true};
+const getDate=()=>open.length?document.querySelector('[name=date]:checked')?.value||'':$('jour').value;
+const setDate=v=>{const i=open.findIndex(d=>d.jour==v);if(i>=0)$('d'+i).checked=true;else if(!open.length&&v>=today)$('jour').value=v};
+maj();
+for(const i of ['zones','zonesq']){$(i).innerHTML=table();$(i).hidden=!ZONES.length}
+$('lieu').textContent=RETRAIT;
 $('pays').innerHTML='<legend>Comment souhaitez-vous payer ?</legend>'+PAIEMENTS.map((p,i)=>`<label><input type="radio" name="pay" id="pay${i}" value="${p}" required>${p}</label>`).join('');
 const getPay=()=>document.querySelector('[name=pay]:checked')?.value||'';
-const getDate=()=>open.length?document.querySelector('[name=date]:checked')?.value||'':$('jour').value;
+$('ctel').href='https://wa.me/'+WHATSAPP;
 for(const i of ['ftel','ptel']){$(i).textContent=TELEPHONE;$(i).href='https://wa.me/'+WHATSAPP}
 $('cl').onclick=()=>$('dlg').close();
 
@@ -203,17 +235,18 @@ const form=()=>({...Object.fromEntries(FL.map(i=>[i,$(i).value])),ret:$('m2').ch
 const save=()=>{store('localStorage','yela-panier',cart);store('sessionStorage','yela-coord',form())};
 const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)};
 const step=(id,n,k)=>`<span class="step"><button type="button" data-k="${k}-" data-id="${id}" aria-label="Moins : ${J[id].nom}" ${n<2?'disabled':''}>−</button><output>${n}</output><button type="button" data-k="${k}+" data-id="${id}" aria-label="Plus : ${J[id].nom}" ${n>=MAX?'disabled':''}>+</button></span>`;
-const buy=j=>j.dispo===false?`<button class="btn" disabled>Épuisé</button>`:step(j.id,qty[j.id]||1,'g')+`<button class="btn" data-k="add" data-id="${j.id}" aria-label="Ajouter : ${j.nom}">Ajouter</button>`;
-const tile=j=>`<article>${draw(j.id)}<div class="b"><h3>${j.nom}</h3><p class="soft">${j.txt||`${j.nb} bouteilles de 250 ml, mix de saveurs`}</p><span class="price">${eur(j.prix)}</span><div class="buy">${buy(j)}</div></div></article>`;
+const buy=j=>clos?`<button class="btn" disabled>Commandes closes</button>`:j.dispo===false?`<button class="btn" disabled>Épuisé</button>`:step(j.id,qty[j.id]||1,'g')+`<button class="btn" data-k="add" data-id="${j.id}" aria-label="Ajouter : ${j.nom}">Ajouter</button>`;
+const tile=j=>`<article>${draw(j.id)}<div class="b"><h3>${j.nom}</h3><p class="soft">${j.txt||`${j.nb} bouteilles de 250 ml, mix de saveurs`}</p>${j.pers?`<p>Pour environ ${j.pers} personnes (2 bouteilles chacune)</p>`:''}${j.allergene?`<p class="warn">${j.allergene}</p>`:''}${j.infos?`<p class="soft">${j.infos}</p>`:''}<span class="price">${eur(j.prix)}</span><div class="buy">${buy(j)}</div></div></article>`;
 const grid=()=>$('grid').innerHTML=JUS.filter(j=>cat=='Tous'||j.cat==cat).map(tile).join('');
+const cartes=()=>{grid();$('pgrid').innerHTML=PACKS.map(tile).join('')};
 const chips=()=>$('chips').innerHTML=['Tous',...new Set(JUS.map(j=>j.cat))].map(c=>`<button aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join('');
 const lines=()=>Object.keys(cart).map(id=>({j:J[id],n:cart[id]}));
 const total=()=>lines().reduce((a,l)=>a+l.j.prix*l.n,0), pack=()=>lines().some(l=>l.j.nb);
-const show2=b=>{$('s1').hidden=b||!lines().length;$('s2').hidden=!b;$('empty').hidden=b||!!lines().length;$('dt').textContent=b?'Votre commande':'Votre panier';$('dlg').scrollTop=0};
+const show2=b=>{if(clos){cart={};b=false}$('s1').hidden=b||!lines().length;$('s2').hidden=!b;$('empty').hidden=b||!!lines().length;$('dt').textContent=b?'Votre commande':'Votre panier';$('dlg').scrollTop=0};
 const panier=()=>{const l=lines(),r=$('m2').checked;$('n').textContent=l.reduce((a,x)=>a+x.n,0);
  $('lines').innerHTML=l.map(({j,n})=>`<div class="row">${draw(j.id)}<b>${j.nom}</b><b>${eur(j.prix*n)}</b>${step(j.id,n,'c')}<button type="button" class="x" data-k="del" data-id="${j.id}" aria-label="Retirer : ${j.nom}">Retirer</button></div>`).join('');
- $('savl').hidden=!pack();$('adrl').hidden=r;$('adr').required=!r;
- $('sum').innerHTML=`<div class="t"><span>Total des jus</span><span>${eur(total())}</span></div><div class="soft"><span>${r?'Lieu de retrait':'Frais de livraison'}</span><span>${r?'à confirmer':'selon la zone'}</span></div>`;
+ $('savl').hidden=!pack();$('adrl').hidden=r;$('adr').required=!r;$('zones').hidden=r||!ZONES.length;$('lieu').hidden=!r||!RETRAIT;
+ $('sum').innerHTML=`<div class="t"><span>Total des jus</span><span>${eur(total())}</span></div><div class="soft"><span>${r?'Lieu de retrait':'Frais de livraison'}</span><span>${r?(RETRAIT?'voir ci-dessus':'à confirmer'):ZONES.length?'en plus, selon la zone':'selon la zone'}</span></div>`;
  $('s1').hidden=!l.length||!$('s2').hidden;$('empty').hidden=!!l.length||!$('s2').hidden;save()};
 const message=()=>{const f=form();return ['Bonjour Yela Jus, je souhaite commander :','',...lines().map(({j,n})=>`• ${n} × ${j.nom}${j.nb?' (250 ml)':' (1 L)'} : ${eur(j.prix*n)}`),...(pack()&&f.sav.trim()?[`Saveurs du pack : ${f.sav.trim()}`]:[]),'',`*Total des jus : ${eur(total())}*`,'',`Pour le : ${long(f.date)}`,f.ret?'Retrait sur place (à confirmer)':'Livraison (frais selon la zone, à confirmer)',...(f.ret?[]:[`Adresse : ${f.adr.trim()}`]),`Nom : ${f.nom.trim()}`,`Téléphone : ${f.tel.trim()}`,`Paiement : ${f.pay}`,...(f.note.trim()?[`Remarque : ${f.note.trim()}`]:[])].join('\n').replace(/\u00a0/g,' ')};
 
@@ -226,17 +259,21 @@ document.addEventListener('click',e=>{
  else{cart[id]+=k[1]=='+'?1:-1;panier()}
  const s=k[0]=='c'?$('lines'):$('haut'),q=x=>s.querySelector(`[data-k="${x}"][data-id="${id}"]:not(:disabled)`);
  (q(k)||q(k[0]+(k[1]=='+'?'-':'+')))?.focus()});
-$('open').onclick=()=>{show2(false);$('dlg').showModal()};
+const verif=()=>{if(!maj())return false;cartes();show2(false);panier();toast(clos?'Les commandes sont closes.':'Une date vient de fermer, choisissez-en une autre.');return true};
+setInterval(verif,30000);
+$('wa').onclick=$('sms').onclick=e=>{if(verif())e.preventDefault()};
+$('open').onclick=()=>{show2(false);panier();$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
 $('browse').onclick=()=>{$('dlg').close();$('jus').scrollIntoView()};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 $('f').oninput=()=>{$('tel').setCustomValidity('');save()};
 $('m1').onchange=$('m2').onchange=panier;
 $('f').noValidate=true;
-$('f').onsubmit=e=>{e.preventDefault();$('nom').value=$('nom').value.trim();$('adr').value=$('adr').value.trim();
- $('tel').setCustomValidity($('tel').value&&$('tel').value.replace(/\D/g,'').length<9?'Indiquez un numéro de téléphone complet.':'');
+const telOk=v=>{const t=v.replace(/[\s.()\/-]/g,'').replace(/^00/,'+');return /^(\+?221)?(7\d{8}|33\d{7})$/.test(t)||/^\+(?!221)[1-9]\d{7,14}$/.test(t)};
+$('f').onsubmit=e=>{e.preventDefault();if(verif())return;$('nom').value=$('nom').value.trim();$('adr').value=$('adr').value.trim();
+ $('tel').setCustomValidity($('tel').value.trim()&&!telOk($('tel').value)?'Indiquez un numéro sénégalais à 9 chiffres (7… ou 33…), ou un numéro étranger avec son indicatif (+33…).':'');
  if(!$('f').reportValidity())return;
- const m=message();$('msg').textContent=m;$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;show2(true);$('wa').focus({preventScroll:true})};
+ const m=message();$('msg').textContent=m;$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;$('sms').href=`sms:+${WHATSAPP}?body=${encodeURIComponent(m.replace(/\*/g,''))}`;show2(true);$('wa').focus({preventScroll:true})};
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('msg').textContent)}catch{ok=0;getSelection().selectAllChildren($('msg'))}$('copy').textContent=ok?'Message copié':'Texte sélectionné, copiez-le';setTimeout(()=>$('copy').textContent='Copier le message',2500)};
 $('back').onclick=()=>show2(false);
 $('reset').onclick=()=>{cart={};$('f').reset();$('s2').hidden=true;panier();show2(false)};
@@ -245,8 +282,8 @@ const start=(d={})=>{const c=d.cart||store('localStorage','yela-panier')||{},f=d
  for(const id in c){const n=Math.min(MAX,c[id]|0);if(n>0&&J[id]&&J[id].dispo!==false)cart[id]=n}
  FL.forEach(i=>{if(f[i])$(i).value=f[i]});if(f.ret)$('m2').checked=true;
  const pi=PAIEMENTS.indexOf(f.pay);if(pi>=0)$('pay'+pi).checked=true;
- if(f.date){const r=open.indexOf(f.date);if(r>=0)$('d'+r).checked=true;else if(!open.length&&f.date>=today)$('jour').value=f.date}
- chips();grid();$('pgrid').innerHTML=PACKS.map(tile).join('');panier();if(d.open)$('dlg').showModal()};
+ if(f.date)setDate(f.date);
+ chips();cartes();panier();if(d.open)$('dlg').showModal()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({cart,form:form(),open:$('dlg').open}));
 hot?.ready?hot.ready(start):start(hot?.data);
